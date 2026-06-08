@@ -1,0 +1,21 @@
+name: Claude Code Action
+
+on:
+  workflow_dispatch:
+    inputs:
+      instructions:
+        description: 'Instructions for Claude'
+        required: true
+        type: string
+
+jobs:
+  claude-code:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Run Claude Code Action
+        uses: anthropics/claude-code-action@v1
+        with:
+          instructions: ${{ inputs.instructions }}
